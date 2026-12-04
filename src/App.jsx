@@ -1,3 +1,14 @@
+// import SearchPet from "./components/SearchPets";
+
+// function App() {
+//   return(
+//     <div>
+//       <SearchPet/>
+//     </div>
+//   );
+// }
+
+// export default App;
 import Sidebar from "./components/Sidebar";
 
 import "./App.css";
@@ -12,6 +23,7 @@ import Pets from "./pages/Pets";
 
 function App() {
   const [curretPage, setCurretPage] = useState("Dashboard");
+  const [search, setSearch] = useState("");
 
   return(
     <div className="app">
@@ -21,7 +33,7 @@ function App() {
       />
 
       <div className="main-content">
-        <Header />
+        <Header search={search} setSearch={setSearch} />
 
         {curretPage === "Dashboard" ? (
           <>
@@ -41,7 +53,7 @@ function App() {
         </div>
         </>
         ) : curretPage === "Pets" ? (
-          <Pets />
+          <Pets search={search} />
         ) : null}
         
       </div>

@@ -1,9 +1,9 @@
-function Header() {
+function Header({ search, setSearch }) {
     return(
         <div className="header">
             <div className="search">
-                <span></span>
-                <input type="text" placeholder=" 🔍   Cari sesuatu..." />
+                <input type="text" placeholder=" 🔍   Cari sesuatu..." 
+                value={search} onChange={(e) => setSearch(e.target.value)} />
             </div>
 
             <div className="header-profile">
